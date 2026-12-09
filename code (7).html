@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="docRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SACESTRO.SHOP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: #06080f;
+      color: #f8fafc;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(250, 204, 21, 0.12), transparent 45%),
+        linear-gradient(180deg, rgba(6, 8, 15, 0.58) 0%, rgba(6, 8, 15, 0.88) 100%);
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 14px 64px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .lang-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13, 18, 32, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 12px;
+      padding: 7px 12px;
+    }
+
+    .lang-box span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .lang-select {
+      background: #070a12;
+      color: #00e5ff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .dm-banner {
+      flex: 1;
+      min-width: 260px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .dm-banner strong {
+      color: #00e5ff;
+    }
+
+    header.hero {
+      text-align: center;
+      background: rgba(13, 18, 32, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 20px;
+      padding: 26px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #00e5ff, #facc15);
+      color: #06080f;
+      font-size: 1.85rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header.hero h1 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #00e5ff;
+      letter-spacing: 0.5px;
+    }
+
+    header.hero p.sub {
+      color: #cbd5e1;
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .welcome-box {
+      margin: 16px auto 0;
+      max-width: 820px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      text-align: start;
+    }
+
+    .pay-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .showcase-section {
+      background: rgba(13, 18, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .showcase-card {
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-caption {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .order-panel {
+      background: rgba(13, 18, 32, 0.93);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .order-panel h2 {
+      font-size: 1.12rem;
+      color: #00e5ff;
+      margin-bottom: 10px;
+    }
+
+    .selected-summary {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #facc15;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .pay-btn.active {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: #00e5ff;
+      color: #fff;
+    }
+
+    textarea.msg-box {
+      width: 100%;
+      height: 132px;
+      background: #070a12;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.9rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .dm-note {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px dashed rgba(250, 204, 21, 0.5);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #fef08a;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .copy-action {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #00e5ff, #facc15);
+      color: #06080f;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .social-link {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .prod-card {
+      background: rgba(13, 18, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .prod-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .prod-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      color: #67e8f9;
+    }
+
+    .prod-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .dur-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dur-choice {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: inherit;
+    }
+
+    .dur-choice.active {
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.16);
+      color: #fff;
+    }
+
+    .dur-price {
+      color: #00e5ff;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .dur-price em {
+      font-style: normal;
+      color: #facc15;
+    }
+
+    .select-prod-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #00e5ff, #38bdf8);
+      color: #06080f;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    footer.foot {
+      margin-top: 28px;
+      text-align: center;
+      background: rgba(13, 18, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    footer.foot p {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .foot-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-vignette"></div>
+
+  <div class="page-wrap">
+    <div class="top-bar">
+      <div class="lang-box">
+        <span id="langLabel">اللغة:</span>
+        <select id="langSwitcher" class="lang-select">
+          <option value="ar">العربية (AR)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="en">English (EN)</option>
+        </select>
+      </div>
+
+      <div class="dm-banner" id="topBanner">
+        📩 اختر الخدمة والمدة ➔ انسخ الرسالة ➔ أرسلها في <strong>الخاص (DM)</strong> إلى <strong>@sacestro.shop</strong>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="logo-badge">S</div>
+      <h1>SACESTRO.SHOP</h1>
+      <p class="sub" id="heroDesc">اشتراكات رقمية • ذكاء اصطناعي • أدوات المونتاج والتصميم</p>
+
+      <div class="welcome-box" id="welcomeText">
+        أهلاً بك في <strong>SACESTRO.SHOP</strong> ⚡ وجهتك الموثوقة للاشتراكات الرقمية، أدوات الذكاء الاصطناعي، وبرامج المونتاج والتصميم بأفضل الأسعار والمدد. نوفر لك <strong>تفعيلًا سريعًا</strong>، <strong>ضمانًا كاملًا طوال المدة</strong>، وخيارات دفع مرنة عبر <strong>BaridiMob / CCP</strong>، <strong>Binance</strong>، أو <strong>تحويل بنكي</strong>. اختر خدمتك والمدة اللي تناسبك وابعث الرسالة في الخاص (<strong>@sacestro.shop</strong>) — اشتراكك يوصلك في دقائق!
+      </div>
+
+      <div class="pay-pills">
+        <span class="pill">🇩🇿 BaridiMob / CCP</span>
+        <span class="pill">🟡 Binance</span>
+        <span class="pill" id="pillBank">🏦 تحويل بنكي</span>
+      </div>
+    </header>
+
+    <section class="showcase-section">
+      <div class="showcase-card">
+        <img id="showcaseImg" src="showcase.jpg" alt="SACESTRO.SHOP" onerror="this.style.display='none'; document.getElementById('fallbackBanner').style.display='flex';" />
+        <div id="fallbackBanner" style="display:none; height:240px; align-items:center; justify-content:center; padding:20px; text-align:center; color:#94a3b8; font-size:0.9rem;">
+          ضع ملف الصورة باسم <strong style="color:#00e5ff; margin:0 4px;">showcase.jpg</strong> بجانب ملف index.html
+        </div>
+        <div class="showcase-caption">
+          <span id="showcaseCap">متجر SACESTRO.SHOP الرقمي • 100% مضمون</span>
+          <span>⚡ Fast Delivery • @sacestro.shop</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-panel" id="orderBox">
+      <h2 id="panelTitle">🛒 رسالة الطلب الجاهزة</h2>
+      <div class="selected-summary" id="selectedSummary">الخدمة: Snapchat+ | المدة: شهر واحد | السعر: 700 DA / 3 USD</div>
+
+      <div class="pay-methods">
+        <button type="button" class="pay-btn active" data-method="baridimob" id="payBaridiBtn">🇩🇿 BaridiMob / CCP</button>
+        <button type="button" class="pay-btn" data-method="binance" id="payBinanceBtn">🟡 Binance</button>
+        <button type="button" class="pay-btn" data-method="bank" id="payBankBtn">🏦 تحويل بنكي</button>
+      </div>
+
+      <textarea id="orderText" class="msg-box"></textarea>
+
+      <div class="dm-note" id="dmReminder">
+        🔔 تذكير: بعد نسخ الرسالة، أرسلها في الخاص (DM) على حسابنا @sacestro.shop لتأكيد الدفع والتفعيل.
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="copy-action" id="copyMsgBtn">📋 نسخ الرسالة</button>
+        <a class="social-link" href="https://www.tiktok.com/@sacestro.shop" target="_blank" rel="noopener">🎵 TikTok @sacestro.shop</a>
+        <a class="social-link" href="https://www.instagram.com/sacestro.shop" target="_blank" rel="noopener">📸 Instagram @sacestro.shop</a>
+      </div>
+    </section>
+
+    <div class="cards-grid" id="cardsContainer"></div>
+
+    <footer class="foot">
+      <p id="footReminder">⚠️ لا تنسَ إرسال الرسالة في الخاص (DM) على TikTok أو Instagram بعد نسخها.</p>
+      <div class="foot-links">
+        <a class="social-link" href="https://www.tiktok.com/@sacestro.shop" target="_blank" rel="noopener">TikTok: @sacestro.shop</a>
+        <a class="social-link" href="https://www.instagram.com/sacestro.shop" target="_blank" rel="noopener">Instagram: @sacestro.shop</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DURATIONS = {
+      "1m": { ar: "شهر واحد", fr: "1 mois", en: "1 month" },
+      "2m": { ar: "شهران", fr: "2 mois", en: "2 months" },
+      "3m": { ar: "3 أشهر", fr: "3 mois", en: "3 months" },
+      "6m": { ar: "6 أشهر", fr: "6 mois", en: "6 months" },
+      "12m": { ar: "12 شهر", fr: "12 mois", en: "12 months" }
+    };
+
+    const CATALOG = [
+      { id: "snapchat", name: "Snapchat+", icon: "👻", catKey: "catStream", plans: [
+        { durKey: "1m", dzd: "700 DA", usd: "3 USD" },
+        { durKey: "2m", dzd: "1000 DA", usd: "4 USD" },
+        { durKey: "12m", dzd: "2000 DA", usd: "8 USD" }
+      ]},
+      { id: "spotify", name: "Spotify Premium", icon: "🎧", catKey: "catStream", plans: [
+        { durKey: "3m", dzd: "1600 DA", usd: "7 USD" }
+      ]},
+      { id: "prime", name: "Prime Video", icon: "📺", catKey: "catStream", plans: [
+        { durKey: "1m", dzd: "800 DA", usd: "3 USD" },
+        { durKey: "6m", dzd: "1600 DA", usd: "6 USD" }
+      ]},
+      { id: "capcut", name: "CapCut Pro", icon: "🎬", catKey: "catDesign", plans: [
+        { durKey: "1m", dzd: "1000 DA", usd: "3 USD" }
+      ]},
+      { id: "gemini", name: "Gemini Pro", icon: "✨", catKey: "catAi", plans: [
+        { durKey: "6m", dzd: "1500 DA", usd: "6 USD" },
+        { durKey: "12m", dzd: "3600 DA", usd: "20 USD" }
+      ]},
+      { id: "canva", name: "Canva Pro", icon: "🎨", catKey: "catDesign", plans: [
+        { durKey: "1m", dzd: "750 DA", usd: "3 USD" }
+      ]},
+      { id: "netflix", name: "Netflix", icon: "🍿", catKey: "catStream", plans: [
+        { durKey: "1m", dzd: "1000 DA", usd: "4 USD" }
+      ]},
+      { id: "claude", name: "Claude API", icon: "🧠", catKey: "catAi", plans: [
+        { durKey: "1m", dzd: "1000 DA", usd: "4 USD" }
+      ]},
+      { id: "picsart", name: "PicsArt Pro", icon: "🖼️", catKey: "catDesign", plans: [
+        { durKey: "6m", dzd: "3000 DA", usd: "16 USD" }
+      ]},
+      { id: "adobe", name: "Adobe Premium", icon: "🅰️", catKey: "catDesign", plans: [
+        { durKey: "12m", dzd: "3500 DA", usd: "20 USD" }
+      ]},
+      { id: "coursera", name: "Coursera Premium", icon: "🎓", catKey: "catTools", plans: [
+        { durKey: "12m", dzd: "2500 DA", usd: "10 USD" }
+      ]},
+      { id: "chatgpt", name: "ChatGPT", icon: "🤖", catKey: "catAi", plans: [
+        { durKey: "1m", dzd: "1000 DA", usd: "4 USD" }
+      ]},
+      { id: "proton", name: "Proton VPN", icon: "🛡️", catKey: "catTools", plans: [
+        { durKey: "1m", dzd: "800 DA", usd: "4 USD" },
+        { durKey: "3m", dzd: "2500 DA", usd: "10 USD" }
+      ]},
+      { id: "duolingo", name: "Duolingo Super", icon: "🦉", catKey: "catTools", plans: [
+        { durKey: "12m", dzd: "2000 DA", usd: "10 USD" }
+      ]}
+    ];
+
+    const UI_TEXT = {
+      ar: {
+        dir: "rtl",
+        langLabel: "اللغة:",
+        topBanner: '📩 اختر الخدمة والمدة ➔ انسخ الرسالة ➔ أرسلها في <strong>الخاص (DM)</strong> إلى <strong>@sacestro.shop</strong>',
+        heroDesc: "اشتراكات رقمية • ذكاء اصطناعي • أدوات المونتاج والتصميم",
+        welcomeText: 'أهلاً بك في <strong>SACESTRO.SHOP</strong> ⚡ وجهتك الموثوقة للاشتراكات الرقمية، أدوات الذكاء الاصطناعي، وبرامج المونتاج والتصميم بأفضل الأسعار والمدد. نوفر لك <strong>تفعيلًا سريعًا</strong>، <strong>ضمانًا كاملًا طوال المدة</strong>، وخيارات دفع مرنة عبر <strong>BaridiMob / CCP</strong>، <strong>Binance</strong>، أو <strong>تحويل بنكي</strong>. اختر خدمتك والمدة اللي تناسبك وابعث الرسالة في الخاص (<strong>@sacestro.shop</strong>) — اشتراكك يوصلك في دقائق!',
+        pillBank: "🏦 تحويل بنكي",
+        payBankBtn: "🏦 تحويل بنكي",
+        showcaseCap: "متجر SACESTRO.SHOP الرقمي • 100% مضمون",
+        panelTitle: "🛒 رسالة الطلب الجاهزة",
+        dmReminder: "🔔 تذكير: بعد نسخ الرسالة، أرسلها في الخاص (DM) على حسابنا @sacestro.shop لتأكيد الدفع والتفعيل.",
+        copyBtn: "📋 نسخ الرسالة",
+        copiedBtn: "✅ تم النسخ! أرسلها في الخاص @sacestro.shop",
+        footReminder: "⚠️ لا تنسَ إرسال الرسالة في الخاص (DM) على TikTok أو Instagram بعد نسخها.",
+        catStream: "بث وتواصل",
+        catDesign: "مونتاج وتصميم",
+        catAi: "ذكاء اصطناعي",
+        catTools: "أدوات وتعليم",
+        selectCardBtn: "تحديد هذه الخدمة ⚡",
+        summary: (name, dur, price) => `الخدمة: ${name} | المدة: ${dur} | السعر: ${price}`,
+        message: (name, dur, price, method) =>
+`أهلاً بكم في Sacestro.shop ⚡
+حاب نطلب اشتراك: ${name}
+المدة: ${dur}
+السعر: ${price}
+طريقة الدفع: ${method}
+تفعيل سريع وضمان كامل — في انتظار ردكم لتأكيد الطلب ✅`
+      },
+      fr: {
+        dir: "ltr",
+        langLabel: "Langue :",
+        topBanner: '📩 Choisissez le service et la durée ➔ Copiez le message ➔ Envoyez en <strong>DM</strong> à <strong>@sacestro.shop</strong>',
+        heroDesc: "Abonnements Numériques • Intelligence Artificielle • Design & Montage",
+        welcomeText: 'Bienvenue chez <strong>SACESTRO.SHOP</strong> ⚡ Votre référence fiable pour vos abonnements numériques, outils IA et logiciels de montage/design aux meilleurs tarifs. Profitez d\'une <strong>activation rapide</strong>, d\'une <strong>garantie complète</strong> et de paiements simples via <strong>BaridiMob / CCP</strong>, <strong>Binance</strong> ou <strong>virement bancaire</strong>. Choisissez votre offre et envoyez le message en <strong>DM</strong> à <strong>@sacestro.shop</strong> — activation express garantie !',
+        pillBank: "🏦 Virement bancaire",
+        payBankBtn: "🏦 Virement bancaire",
+        showcaseCap: "SACESTRO.SHOP Digital Store • 100% Garanti",
+        panelTitle: "🛒 Message de commande prêt",
+        dmReminder: "🔔 Rappel : après avoir copié le message, envoyez-le en DM à @sacestro.shop pour confirmer et activer.",
+        copyBtn: "📋 Copier le message",
+        copiedBtn: "✅ Copié ! Envoyez-le en DM à @sacestro.shop",
+        footReminder: "⚠️ N'oubliez pas d'envoyer le message en DM sur TikTok ou Instagram après copie.",
+        catStream: "Streaming & Social",
+        catDesign: "Design & Édition",
+        catAi: "IA & Outils",
+        catTools: "Outils & Études",
+        selectCardBtn: "Sélectionner ⚡",
+        summary: (name, dur, price) => `Service : ${name} | Durée : ${dur} | Tarif : ${price}`,
+        message: (name, dur, price, method) =>
+`Bonjour Sacestro.shop ⚡
+Je souhaite commander : ${name}
+Durée : ${dur}
+Tarif : ${price}
+Paiement : ${method}
+Activation rapide & garantie complète — en attente de votre retour ✅`
+      },
+      en: {
+        dir: "ltr",
+        langLabel: "Language:",
+        topBanner: '📩 Pick service & duration ➔ Copy message ➔ Send via <strong>DM</strong> to <strong>@sacestro.shop</strong>',
+        heroDesc: "Digital Subscriptions • Artificial Intelligence • Design & Editing Tools",
+        welcomeText: 'Welcome to <strong>SACESTRO.SHOP</strong> ⚡ Your trusted store for digital subscriptions, AI tools, and editing/design apps at clear, competitive prices. Enjoy <strong>fast activation</strong>, <strong>full warranty</strong>, and easy payment via <strong>BaridiMob / CCP</strong>, <strong>Binance</strong>, or <strong>bank transfer</strong>. Pick your service and duration, copy the message, and send it via <strong>DM</strong> to <strong>@sacestro.shop</strong> — quick activation guaranteed!',
+        pillBank: "🏦 Bank transfer",
+        payBankBtn: "🏦 Bank transfer",
+        showcaseCap: "SACESTRO.SHOP Digital Store • 100% Guaranteed",
+        panelTitle: "🛒 Ready Order Message",
+        dmReminder: "🔔 Reminder: after copying the message, send it via DM to @sacestro.shop to confirm and activate.",
+        copyBtn: "📋 Copy Message",
+        copiedBtn: "✅ Copied! Send it via DM to @sacestro.shop",
+        footReminder: "⚠️ Don't forget to send the message via DM on TikTok or Instagram after copying.",
+        catStream: "Streaming & Social",
+        catDesign: "Design & Editing",
+        catAi: "AI & Tools",
+        catTools: "Tools & Learning",
+        selectCardBtn: "Select Service ⚡",
+        summary: (name, dur, price) => `Service: ${name} | Duration: ${dur} | Price: ${price}`,
+        message: (name, dur, price, method) =>
+`Hello Sacestro.shop ⚡
+I would like to order: ${name}
+Duration: ${dur}
+Price: ${price}
+Payment method: ${method}
+Fast activation & full warranty — waiting for your reply to confirm ✅`
+      }
+    };
+
+    let lang = "ar";
+    let activeProdIdx = 0;
+    let activePlanIdx = 0;
+    let activePayKey = "baridimob";
+
+    const docRoot = document.getElementById("docRoot");
+    const langSwitcher = document.getElementById("langSwitcher");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const orderText = document.getElementById("orderText");
+    const selectedSummary = document.getElementById("selectedSummary");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const payBankBtn = document.getElementById("payBankBtn");
+
+    function getDurationLabel(durKey) {
+      const entry = DURATIONS[durKey];
+      if (!entry) return durKey;
+      return entry[lang] || entry.en;
+    }
+
+    function getPaymentText() {
+      if (activePayKey === "baridimob") return "BaridiMob / CCP";
+      if (activePayKey === "binance") return "Binance";
+      return UI_TEXT[lang].payBankBtn.replace("🏦 ", "");
+    }
+
+    function syncOrderBox() {
+      const t = UI_TEXT[lang];
+      const prod = CATALOG[activeProdIdx] || CATALOG[0];
+      const plan = prod.plans[activePlanIdx] || prod.plans[0];
+      const durText = getDurationLabel(plan.durKey);
+      const priceLabel = `${plan.dzd} / ${plan.usd}`;
+
+      selectedSummary.textContent = t.summary(prod.name, durText, priceLabel);
+      orderText.value = t.message(prod.name, durText, priceLabel, getPaymentText());
+    }
+
+    function renderCards() {
+      const t = UI_TEXT[lang];
+      cardsContainer.innerHTML = "";
+
+      CATALOG.forEach((prod, pIdx) => {
+        const card = document.createElement("div");
+        card.className = "prod-card";
+
+        const topDiv = document.createElement("div");
+        const headerRow = document.createElement("div");
+        headerRow.className = "prod-top";
+
+        const iconEl = document.createElement("div");
+        iconEl.className = "prod-icon";
+        iconEl.textContent = prod.icon;
+
+        const catEl = document.createElement("span");
+        catEl.className = "prod-cat";
+        catEl.textContent = t[prod.catKey];
+
+        headerRow.appendChild(iconEl);
+        headerRow.appendChild(catEl);
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "prod-name";
+        titleEl.textContent = prod.name;
+
+        const durListEl = document.createElement("div");
+        durListEl.className = "dur-buttons";
+
+        prod.plans.forEach((pl, dIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSelected = (pIdx === activeProdIdx && dIdx === activePlanIdx);
+          btn.className = "dur-choice" + (isSelected ? " active" : "");
+
+          const leftSpan = document.createElement("span");
+          leftSpan.textContent = getDurationLabel(pl.durKey);
+
+          const rightSpan = document.createElement("span");
+          rightSpan.className = "dur-price";
+          rightSpan.innerHTML = `${pl.dzd} <em>/ ${pl.usd}</em>`;
+
+          btn.appendChild(leftSpan);
+          btn.appendChild(rightSpan);
+
+          btn.addEventListener("click", () => {
+            activeProdIdx = pIdx;
+            activePlanIdx = dIdx;
+            renderCards();
+            syncOrderBox();
+          });
+
+          durListEl.appendChild(btn);
+        });
+
+        topDiv.appendChild(headerRow);
+        topDiv.appendChild(titleEl);
+        topDiv.appendChild(durListEl);
+
+        const selectBtn = document.createElement("button");
+        selectBtn.type = "button";
+        selectBtn.className = "select-prod-btn";
+        selectBtn.textContent = t.selectCardBtn;
+        selectBtn.addEventListener("click", () => {
+          activeProdIdx = pIdx;
+          if (activePlanIdx >= prod.plans.length) activePlanIdx = 0;
+          renderCards();
+          syncOrderBox();
+          document.getElementById("orderBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        card.appendChild(topDiv);
+        card.appendChild(selectBtn);
+        cardsContainer.appendChild(card);
+      });
+    }
+
+    function setLanguage(nextLang) {
+      lang = nextLang;
+      const t = UI_TEXT[lang];
+      docRoot.lang = lang;
+      docRoot.dir = t.dir;
+
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("topBanner").innerHTML = t.topBanner;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("welcomeText").innerHTML = t.welcomeText;
+      document.getElementById("pillBank").textContent = t.pillBank;
+      payBankBtn.textContent = t.payBankBtn;
+      document.getElementById("showcaseCap").textContent = t.showcaseCap;
+      document.getElementById("panelTitle").textContent = t.panelTitle;
+      document.getElementById("dmReminder").textContent = t.dmReminder;
+      copyMsgBtn.textContent = t.copyBtn;
+      document.getElementById("footReminder").textContent = t.footReminder;
+
+      renderCards();
+      syncOrderBox();
+    }
+
+    langSwitcher.addEventListener("change", (e) => {
+      setLanguage(e.target.value);
+    });
+
+    document.querySelectorAll(".pay-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pay-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePayKey = btn.dataset.method;
+        syncOrderBox();
+      });
+    });
+
+    copyMsgBtn.addEventListener("click", async () => {
+      const t = UI_TEXT[lang];
+      try {
+        await navigator.clipboard.writeText(orderText.value);
+      } catch (_) {
+        orderText.focus();
+        orderText.select();
+        document.execCommand("copy");
+      }
+      copyMsgBtn.textContent = t.copiedBtn;
+      setTimeout(() => {
+        copyMsgBtn.textContent = UI_TEXT[lang].copyBtn;
+      }, 2600);
+    });
+
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let tick = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function drawBackground() {
+      tick += 0.012;
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.05)";
+      ctx.lineWidth = 1;
+      const step = 48;
+      for (let x = 0; x < width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      const waves = [
+        { color: "rgba(0, 229, 255, 0.22)", amp: 36, freq: 0.004, yBase: height * 0.32, speed: 1.1 },
+        { color: "rgba(250, 204, 21, 0.16)", amp: 28, freq: 0.005, yBase: height * 0.68, speed: -0.9 }
+      ];
+
+      waves.forEach((w) => {
+        ctx.beginPath();
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= width; x += 14) {
+          const y = w.yBase + Math.sin(x * w.freq + tick * w.speed) * w.amp;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      requestAnimationFrame(drawBackground);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    drawBackground();
+    setLanguage("ar");
+  </script>
+</body>
+</html>
