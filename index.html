@@ -209,9 +209,9 @@
     }
 
     .order-panel h2 {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: #00e5ff;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .selected-summary {
@@ -219,10 +219,47 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 10px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-size: 0.9rem;
       font-weight: 700;
       color: #facc15;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .field-input,
+    .field-select,
+    .field-file {
+      width: 100%;
+      background: #070a12;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: #00e5ff;
     }
 
     .pay-methods {
@@ -249,17 +286,56 @@
       color: #fff;
     }
 
+    .payment-info-card {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+
+    .mini-copy-btn {
+      background: rgba(250, 204, 21, 0.18);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     textarea.msg-box {
       width: 100%;
-      height: 132px;
+      height: 150px;
       background: #070a12;
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       resize: vertical;
       margin-bottom: 10px;
+    }
+
+    .status-msg {
+      min-height: 22px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #67e8f9;
+      margin-bottom: 10px;
+    }
+
+    .status-msg.error {
+      color: #fda4af;
     }
 
     .dm-note {
@@ -279,16 +355,34 @@
       gap: 8px;
     }
 
+    .whatsapp-action {
+      flex: 1.4;
+      min-width: 220px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #22c55e, #00e5ff);
+      color: #06080f;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .whatsapp-action:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .copy-action {
       flex: 1;
-      min-width: 200px;
+      min-width: 170px;
       padding: 11px 14px;
       border: none;
       border-radius: 11px;
       background: linear-gradient(90deg, #00e5ff, #facc15);
       color: #06080f;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
@@ -448,7 +542,7 @@
       </div>
 
       <div class="dm-banner" id="topBanner">
-        📩 اختر الخدمة والمدة ➔ انسخ الرسالة ➔ أرسلها في <strong>الخاص (DM)</strong> إلى <strong>@sacestro.shop</strong>
+        📩 اختر الخدمة والمدة ➔ ارفع إثبات الدفع ➔ أرسل الطلب مباشرة إلى <strong>WhatsApp</strong> أو <strong>@sacestro.shop</strong>
       </div>
     </div>
 
@@ -458,7 +552,7 @@
       <p class="sub" id="heroDesc">اشتراكات رقمية • ذكاء اصطناعي • أدوات المونتاج والتصميم</p>
 
       <div class="welcome-box" id="welcomeText">
-        أهلاً بك في <strong>SACESTRO.SHOP</strong> ⚡ وجهتك الموثوقة للاشتراكات الرقمية، أدوات الذكاء الاصطناعي، وبرامج المونتاج والتصميم بأفضل الأسعار والمدد. نوفر لك <strong>تفعيلًا سريعًا</strong>، <strong>ضمانًا كاملًا طوال المدة</strong>، وخيارات دفع مرنة عبر <strong>BaridiMob / CCP</strong>، <strong>Binance</strong>، أو <strong>تحويل بنكي</strong>. اختر خدمتك والمدة اللي تناسبك وابعث الرسالة في الخاص (<strong>@sacestro.shop</strong>) — اشتراكك يوصلك في دقائق!
+        أهلاً بك في <strong>SACESTRO.SHOP</strong> ⚡ وجهتك الموثوقة للاشتراكات الرقمية، أدوات الذكاء الاصطناعي، وبرامج المونتاج والتصميم بأفضل الأسعار والمدد. نوفر لك <strong>تفعيلًا سريعًا</strong>، <strong>ضمانًا كاملًا طوال المدة</strong>، وخيارات دفع مرنة عبر <strong>BaridiMob / CCP</strong>، <strong>Binance</strong>، أو <strong>تحويل بنكي</strong>. اختر خدمتك، ارفع إثبات الدفع، وأرسل طلبك مباشرة إلى WhatsApp — اشتراكك يوصلك في دقائق!
       </div>
 
       <div class="pay-pills">
@@ -482,32 +576,63 @@
     </section>
 
     <section class="order-panel" id="orderBox">
-      <h2 id="panelTitle">🛒 رسالة الطلب الجاهزة</h2>
+      <h2 id="panelTitle">🛒 تأكيد الطلب وإرسال إثبات الدفع</h2>
       <div class="selected-summary" id="selectedSummary">الخدمة: Snapchat+ | المدة: شهر واحد | السعر: 700 DA / 3 USD</div>
 
-      <div class="pay-methods">
-        <button type="button" class="pay-btn active" data-method="baridimob" id="payBaridiBtn">🇩🇿 BaridiMob / CCP</button>
-        <button type="button" class="pay-btn" data-method="binance" id="payBinanceBtn">🟡 Binance</button>
-        <button type="button" class="pay-btn" data-method="bank" id="payBankBtn">🏦 تحويل بنكي</button>
-      </div>
+      <form id="sacestroCheckoutForm">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="customerFullName" id="labelFullName">الاسم واللقب</label>
+            <input type="text" id="customerFullName" class="field-input" required placeholder="مثال: كريم بن علي" />
+          </div>
 
-      <textarea id="orderText" class="msg-box"></textarea>
+          <div class="field-group">
+            <label for="formProductSelect" id="labelProduct">الخدمة</label>
+            <select id="formProductSelect" class="field-select"></select>
+          </div>
 
-      <div class="dm-note" id="dmReminder">
-        🔔 تذكير: بعد نسخ الرسالة، أرسلها في الخاص (DM) على حسابنا @sacestro.shop لتأكيد الدفع والتفعيل.
-      </div>
+          <div class="field-group">
+            <label for="formPlanSelect" id="labelDuration">المدة والسعر</label>
+            <select id="formPlanSelect" class="field-select"></select>
+          </div>
 
-      <div class="action-row">
-        <button type="button" class="copy-action" id="copyMsgBtn">📋 نسخ الرسالة</button>
-        <a class="social-link" href="https://www.tiktok.com/@sacestro.shop" target="_blank" rel="noopener">🎵 TikTok @sacestro.shop</a>
-        <a class="social-link" href="https://www.instagram.com/sacestro.shop" target="_blank" rel="noopener">📸 Instagram @sacestro.shop</a>
-      </div>
+          <div class="field-group">
+            <label for="paymentProofInput" id="labelProof">إثبات الدفع (صورة الوصل أو لقطة الشاشة)</label>
+            <input type="file" id="paymentProofInput" class="field-file" accept="image/*" required />
+          </div>
+        </div>
+
+        <div class="pay-methods">
+          <button type="button" class="pay-btn active" data-method="baridimob" id="payBaridiBtn">🇩🇿 BaridiMob / CCP</button>
+          <button type="button" class="pay-btn" data-method="binance" id="payBinanceBtn">🟡 Binance</button>
+          <button type="button" class="pay-btn" data-method="bank" id="payBankBtn">🏦 تحويل بنكي</button>
+        </div>
+
+        <div class="payment-info-card">
+          <span id="paymentDetailsText">BaridiMob RIP: 00799999004221366292</span>
+          <button type="button" class="mini-copy-btn" id="copyPayInfoBtn">نسخ بيانات الدفع</button>
+        </div>
+
+        <textarea id="orderText" class="msg-box" readonly></textarea>
+        <div class="status-msg" id="checkoutStatus"></div>
+
+        <div class="dm-note" id="dmReminder">
+          🔔 عند الضغط على "إرسال الطلب إلى واتساب"، سيتم رفع صورة إثبات الدفع وتجهيز رسالة كاملة إلى WhatsApp (+213799513125) تتضمن الاسم واللقب، المنتج، طريقة الدفع، ورابط الإثبات.
+        </div>
+
+        <div class="action-row">
+          <button type="submit" class="whatsapp-action" id="sendWaBtn">📲 إرسال الطلب إلى واتساب</button>
+          <button type="button" class="copy-action" id="copyMsgBtn">📋 نسخ الرسالة</button>
+          <a class="social-link" href="https://www.tiktok.com/@sacestro.shop" target="_blank" rel="noopener">🎵 TikTok @sacestro.shop</a>
+          <a class="social-link" href="https://www.instagram.com/sacestro.shop" target="_blank" rel="noopener">📸 Instagram @sacestro.shop</a>
+        </div>
+      </form>
     </section>
 
     <div class="cards-grid" id="cardsContainer"></div>
 
     <footer class="foot">
-      <p id="footReminder">⚠️ لا تنسَ إرسال الرسالة في الخاص (DM) على TikTok أو Instagram بعد نسخها.</p>
+      <p id="footReminder">⚠️ بعد إرسال الطلب في واتساب، تبقى العملية قيد المعالجة وفي انتظار تسليم المنتج.</p>
       <div class="foot-links">
         <a class="social-link" href="https://www.tiktok.com/@sacestro.shop" target="_blank" rel="noopener">TikTok: @sacestro.shop</a>
         <a class="social-link" href="https://www.instagram.com/sacestro.shop" target="_blank" rel="noopener">Instagram: @sacestro.shop</a>
@@ -516,6 +641,13 @@
   </div>
 
   <script>
+    const WHATSAPP_NUMBER = "213799513125";
+    const IMGBB_API_KEY = "ac24f678851674775a6d4098604af9a1";
+    const PAYMENT_VALUES = {
+      baridimob: "00799999004221366292",
+      binance: "586256398"
+    };
+
     const DURATIONS = {
       "1m": { ar: "شهر واحد", fr: "1 mois", en: "1 month" },
       "2m": { ar: "شهران", fr: "2 mois", en: "2 months" },
@@ -578,86 +710,143 @@
       ar: {
         dir: "rtl",
         langLabel: "اللغة:",
-        topBanner: '📩 اختر الخدمة والمدة ➔ انسخ الرسالة ➔ أرسلها في <strong>الخاص (DM)</strong> إلى <strong>@sacestro.shop</strong>',
+        topBanner: '📩 اختر الخدمة والمدة ➔ ارفع إثبات الدفع ➔ أرسل الطلب مباشرة إلى <strong>WhatsApp</strong> أو <strong>@sacestro.shop</strong>',
         heroDesc: "اشتراكات رقمية • ذكاء اصطناعي • أدوات المونتاج والتصميم",
-        welcomeText: 'أهلاً بك في <strong>SACESTRO.SHOP</strong> ⚡ وجهتك الموثوقة للاشتراكات الرقمية، أدوات الذكاء الاصطناعي، وبرامج المونتاج والتصميم بأفضل الأسعار والمدد. نوفر لك <strong>تفعيلًا سريعًا</strong>، <strong>ضمانًا كاملًا طوال المدة</strong>، وخيارات دفع مرنة عبر <strong>BaridiMob / CCP</strong>، <strong>Binance</strong>، أو <strong>تحويل بنكي</strong>. اختر خدمتك والمدة اللي تناسبك وابعث الرسالة في الخاص (<strong>@sacestro.shop</strong>) — اشتراكك يوصلك في دقائق!',
+        welcomeText: 'أهلاً بك في <strong>SACESTRO.SHOP</strong> ⚡ وجهتك الموثوقة للاشتراكات الرقمية، أدوات الذكاء الاصطناعي، وبرامج المونتاج والتصميم بأفضل الأسعار والمدد. نوفر لك <strong>تفعيلًا سريعًا</strong>، <strong>ضمانًا كاملًا طوال المدة</strong>، وخيارات دفع مرنة عبر <strong>BaridiMob / CCP</strong>، <strong>Binance</strong>، أو <strong>تحويل بنكي</strong>. اختر خدمتك، ارفع إثبات الدفع، وأرسل طلبك مباشرة إلى WhatsApp — اشتراكك يوصلك في دقائق!',
         pillBank: "🏦 تحويل بنكي",
         payBankBtn: "🏦 تحويل بنكي",
         showcaseCap: "متجر SACESTRO.SHOP الرقمي • 100% مضمون",
-        panelTitle: "🛒 رسالة الطلب الجاهزة",
-        dmReminder: "🔔 تذكير: بعد نسخ الرسالة، أرسلها في الخاص (DM) على حسابنا @sacestro.shop لتأكيد الدفع والتفعيل.",
+        panelTitle: "🛒 تأكيد الطلب وإرسال إثبات الدفع",
+        labelFullName: "الاسم واللقب",
+        placeholderFullName: "مثال: كريم بن علي",
+        labelProduct: "الخدمة",
+        labelDuration: "المدة والسعر",
+        labelProof: "إثبات الدفع (صورة الوصل أو لقطة الشاشة)",
+        copyPayInfoBtn: "نسخ بيانات الدفع",
+        copiedPayInfoBtn: "تم نسخ بيانات الدفع ✅",
+        payInfoBaridi: "BaridiMob RIP: 00799999004221366292",
+        payInfoBinance: "Binance ID: 586256398",
+        payInfoBank: "تحويل بنكي: تواصل معنا عبر واتساب (+213799513125) لتأكيد بيانات التحويل البنكي.",
+        dmReminder: "🔔 عند الضغط على \"إرسال الطلب إلى واتساب\"، سيتم رفع صورة إثبات الدفع وتجهيز رسالة كاملة إلى WhatsApp (+213799513125) تتضمن الاسم واللقب، المنتج، طريقة الدفع، ورابط الإثبات.",
+        sendWaBtn: "📲 إرسال الطلب إلى واتساب",
         copyBtn: "📋 نسخ الرسالة",
-        copiedBtn: "✅ تم النسخ! أرسلها في الخاص @sacestro.shop",
-        footReminder: "⚠️ لا تنسَ إرسال الرسالة في الخاص (DM) على TikTok أو Instagram بعد نسخها.",
+        copiedBtn: "✅ تم النسخ!",
+        footReminder: "⚠️ بعد إرسال الطلب في واتساب، تبقى العملية قيد المعالجة وفي انتظار تسليم المنتج.",
         catStream: "بث وتواصل",
         catDesign: "مونتاج وتصميم",
         catAi: "ذكاء اصطناعي",
         catTools: "أدوات وتعليم",
         selectCardBtn: "تحديد هذه الخدمة ⚡",
+        missingFields: "يرجى إدخال الاسم واللقب واختيار صورة إثبات الدفع أولاً.",
+        uploadingProof: "⏳ جاري رفع صورة إثبات الدفع وتجهيز رسالة واتساب...",
+        uploadSuccess: "✅ تم رفع الإثبات بنجاح! جاري فتح واتساب...",
+        uploadError: "❌ تعذر رفع الصورة حالياً، يرجى التأكد من الاتصال بالإنترنت أو إعادة المحاولة.",
+        defaultCustomerName: "(لم يُدخل بعد)",
+        pendingProofLink: "(سيتم إرفاق رابط الصورة بعد الرفع)",
         summary: (name, dur, price) => `الخدمة: ${name} | المدة: ${dur} | السعر: ${price}`,
-        message: (name, dur, price, method) =>
-`أهلاً بكم في Sacestro.shop ⚡
-حاب نطلب اشتراك: ${name}
+        message: (customerName, name, dur, price, method, proofUrl) =>
+`طلب جديد - SACESTRO.SHOP ⚡
+الاسم واللقب: ${customerName}
+المنتج: ${name}
 المدة: ${dur}
 السعر: ${price}
 طريقة الدفع: ${method}
-تفعيل سريع وضمان كامل — في انتظار ردكم لتأكيد الطلب ✅`
+إثبات الدفع: ${proofUrl}
+الحالة: العملية تمت وفي انتظار المنتج ✅`
       },
       fr: {
         dir: "ltr",
         langLabel: "Langue :",
-        topBanner: '📩 Choisissez le service et la durée ➔ Copiez le message ➔ Envoyez en <strong>DM</strong> à <strong>@sacestro.shop</strong>',
+        topBanner: '📩 Choisissez le service ➔ Ajoutez la preuve de paiement ➔ Envoyez sur <strong>WhatsApp</strong> ou <strong>@sacestro.shop</strong>',
         heroDesc: "Abonnements Numériques • Intelligence Artificielle • Design & Montage",
-        welcomeText: 'Bienvenue chez <strong>SACESTRO.SHOP</strong> ⚡ Votre référence fiable pour vos abonnements numériques, outils IA et logiciels de montage/design aux meilleurs tarifs. Profitez d\'une <strong>activation rapide</strong>, d\'une <strong>garantie complète</strong> et de paiements simples via <strong>BaridiMob / CCP</strong>, <strong>Binance</strong> ou <strong>virement bancaire</strong>. Choisissez votre offre et envoyez le message en <strong>DM</strong> à <strong>@sacestro.shop</strong> — activation express garantie !',
+        welcomeText: 'Bienvenue chez <strong>SACESTRO.SHOP</strong> ⚡ Votre référence fiable pour vos abonnements numériques, outils IA et logiciels de montage/design aux meilleurs tarifs. Profitez d\'une <strong>activation rapide</strong>, d\'une <strong>garantie complète</strong> et de paiements simples via <strong>BaridiMob / CCP</strong>, <strong>Binance</strong> ou <strong>virement bancaire</strong>. Sélectionnez votre offre, joignez la preuve de paiement et envoyez votre commande sur WhatsApp !',
         pillBank: "🏦 Virement bancaire",
         payBankBtn: "🏦 Virement bancaire",
         showcaseCap: "SACESTRO.SHOP Digital Store • 100% Garanti",
-        panelTitle: "🛒 Message de commande prêt",
-        dmReminder: "🔔 Rappel : après avoir copié le message, envoyez-le en DM à @sacestro.shop pour confirmer et activer.",
+        panelTitle: "🛒 Confirmation de commande & preuve de paiement",
+        labelFullName: "Nom et prénom",
+        placeholderFullName: "Ex. : Karim Benali",
+        labelProduct: "Service",
+        labelDuration: "Durée et tarif",
+        labelProof: "Preuve de paiement (capture ou reçu)",
+        copyPayInfoBtn: "Copier infos paiement",
+        copiedPayInfoBtn: "Infos copiées ✅",
+        payInfoBaridi: "BaridiMob RIP : 00799999004221366292",
+        payInfoBinance: "Binance ID : 586256398",
+        payInfoBank: "Virement bancaire : contactez-nous sur WhatsApp (+213799513125) pour obtenir les coordonnées bancaires.",
+        dmReminder: "🔔 En cliquant sur \"Envoyer sur WhatsApp\", la preuve est téléversée et un message complet avec nom, prénom, produit, paiement et lien de preuve s'ouvre sur WhatsApp (+213799513125).",
+        sendWaBtn: "📲 Envoyer la commande sur WhatsApp",
         copyBtn: "📋 Copier le message",
-        copiedBtn: "✅ Copié ! Envoyez-le en DM à @sacestro.shop",
-        footReminder: "⚠️ N'oubliez pas d'envoyer le message en DM sur TikTok ou Instagram après copie.",
+        copiedBtn: "✅ Copié !",
+        footReminder: "⚠️ Après envoi sur WhatsApp, la commande est enregistrée en attente de livraison du produit.",
         catStream: "Streaming & Social",
         catDesign: "Design & Édition",
         catAi: "IA & Outils",
         catTools: "Outils & Études",
         selectCardBtn: "Sélectionner ⚡",
+        missingFields: "Veuillez saisir le nom et prénom et choisir une image de preuve de paiement.",
+        uploadingProof: "⏳ Téléversement de la preuve et préparation du message WhatsApp...",
+        uploadSuccess: "✅ Preuve envoyée ! Ouverture de WhatsApp...",
+        uploadError: "❌ Impossible de téléverser l'image pour le moment. Vérifiez votre connexion et réessayez.",
+        defaultCustomerName: "(Non renseigné)",
+        pendingProofLink: "(Lien joint après téléversement)",
         summary: (name, dur, price) => `Service : ${name} | Durée : ${dur} | Tarif : ${price}`,
-        message: (name, dur, price, method) =>
-`Bonjour Sacestro.shop ⚡
-Je souhaite commander : ${name}
+        message: (customerName, name, dur, price, method, proofUrl) =>
+`Nouvelle commande - SACESTRO.SHOP ⚡
+Nom et prénom : ${customerName}
+Produit : ${name}
 Durée : ${dur}
 Tarif : ${price}
 Paiement : ${method}
-Activation rapide & garantie complète — en attente de votre retour ✅`
+Preuve de paiement : ${proofUrl}
+Statut : Paiement joint — en attente de livraison du produit ✅`
       },
       en: {
         dir: "ltr",
         langLabel: "Language:",
-        topBanner: '📩 Pick service & duration ➔ Copy message ➔ Send via <strong>DM</strong> to <strong>@sacestro.shop</strong>',
+        topBanner: '📩 Pick service & plan ➔ Upload payment proof ➔ Send directly to <strong>WhatsApp</strong> or <strong>@sacestro.shop</strong>',
         heroDesc: "Digital Subscriptions • Artificial Intelligence • Design & Editing Tools",
-        welcomeText: 'Welcome to <strong>SACESTRO.SHOP</strong> ⚡ Your trusted store for digital subscriptions, AI tools, and editing/design apps at clear, competitive prices. Enjoy <strong>fast activation</strong>, <strong>full warranty</strong>, and easy payment via <strong>BaridiMob / CCP</strong>, <strong>Binance</strong>, or <strong>bank transfer</strong>. Pick your service and duration, copy the message, and send it via <strong>DM</strong> to <strong>@sacestro.shop</strong> — quick activation guaranteed!',
+        welcomeText: 'Welcome to <strong>SACESTRO.SHOP</strong> ⚡ Your trusted store for digital subscriptions, AI tools, and editing/design apps at clear, competitive prices. Enjoy <strong>fast activation</strong>, <strong>full warranty</strong>, and easy payment via <strong>BaridiMob / CCP</strong>, <strong>Binance</strong>, or <strong>bank transfer</strong>. Pick your service, upload payment proof, and send your order to WhatsApp!',
         pillBank: "🏦 Bank transfer",
         payBankBtn: "🏦 Bank transfer",
         showcaseCap: "SACESTRO.SHOP Digital Store • 100% Guaranteed",
-        panelTitle: "🛒 Ready Order Message",
-        dmReminder: "🔔 Reminder: after copying the message, send it via DM to @sacestro.shop to confirm and activate.",
+        panelTitle: "🛒 Order Confirmation & Payment Proof",
+        labelFullName: "Full name",
+        placeholderFullName: "e.g., Karim Benali",
+        labelProduct: "Service",
+        labelDuration: "Duration & price",
+        labelProof: "Payment proof (receipt or screenshot)",
+        copyPayInfoBtn: "Copy payment info",
+        copiedPayInfoBtn: "Payment info copied ✅",
+        payInfoBaridi: "BaridiMob RIP: 00799999004221366292",
+        payInfoBinance: "Binance ID: 586256398",
+        payInfoBank: "Bank transfer: message us on WhatsApp (+213799513125) to confirm bank transfer details.",
+        dmReminder: "🔔 Clicking \"Send Order to WhatsApp\" uploads the payment proof and prepares a WhatsApp message (+213799513125) with full name, product, payment method, and proof link.",
+        sendWaBtn: "📲 Send Order to WhatsApp",
         copyBtn: "📋 Copy Message",
-        copiedBtn: "✅ Copied! Send it via DM to @sacestro.shop",
-        footReminder: "⚠️ Don't forget to send the message via DM on TikTok or Instagram after copying.",
+        copiedBtn: "✅ Copied!",
+        footReminder: "⚠️ Once sent on WhatsApp, your order is recorded and awaiting product delivery.",
         catStream: "Streaming & Social",
         catDesign: "Design & Editing",
         catAi: "AI & Tools",
         catTools: "Tools & Learning",
         selectCardBtn: "Select Service ⚡",
+        missingFields: "Please enter your full name and select a payment proof image first.",
+        uploadingProof: "⏳ Uploading payment proof and preparing WhatsApp message...",
+        uploadSuccess: "✅ Proof uploaded! Opening WhatsApp...",
+        uploadError: "❌ Could not upload image right now. Please check your connection and try again.",
+        defaultCustomerName: "(Not entered yet)",
+        pendingProofLink: "(Proof link attached upon upload)",
         summary: (name, dur, price) => `Service: ${name} | Duration: ${dur} | Price: ${price}`,
-        message: (name, dur, price, method) =>
-`Hello Sacestro.shop ⚡
-I would like to order: ${name}
+        message: (customerName, name, dur, price, method, proofUrl) =>
+`New Order - SACESTRO.SHOP ⚡
+Full Name: ${customerName}
+Product: ${name}
 Duration: ${dur}
 Price: ${price}
-Payment method: ${method}
-Fast activation & full warranty — waiting for your reply to confirm ✅`
+Payment Method: ${method}
+Payment Proof: ${proofUrl}
+Status: Payment proof attached — awaiting product delivery ✅`
       }
     };
 
@@ -665,6 +854,7 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
     let activeProdIdx = 0;
     let activePlanIdx = 0;
     let activePayKey = "baridimob";
+    let uploadedProofUrl = "";
 
     const docRoot = document.getElementById("docRoot");
     const langSwitcher = document.getElementById("langSwitcher");
@@ -673,6 +863,15 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
     const selectedSummary = document.getElementById("selectedSummary");
     const copyMsgBtn = document.getElementById("copyMsgBtn");
     const payBankBtn = document.getElementById("payBankBtn");
+    const customerFullNameEl = document.getElementById("customerFullName");
+    const formProductSelect = document.getElementById("formProductSelect");
+    const formPlanSelect = document.getElementById("formPlanSelect");
+    const paymentProofInput = document.getElementById("paymentProofInput");
+    const paymentDetailsText = document.getElementById("paymentDetailsText");
+    const copyPayInfoBtn = document.getElementById("copyPayInfoBtn");
+    const checkoutStatusEl = document.getElementById("checkoutStatus");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const checkoutFormEl = document.getElementById("sacestroCheckoutForm");
 
     function getDurationLabel(durKey) {
       const entry = DURATIONS[durKey];
@@ -681,9 +880,58 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
     }
 
     function getPaymentText() {
-      if (activePayKey === "baridimob") return "BaridiMob / CCP";
-      if (activePayKey === "binance") return "Binance";
+      if (activePayKey === "baridimob") return "BaridiMob / CCP (RIP: 00799999004221366292)";
+      if (activePayKey === "binance") return "Binance (ID: 586256398)";
       return UI_TEXT[lang].payBankBtn.replace("🏦 ", "");
+    }
+
+    function renderPaymentDetailsBox() {
+      const t = UI_TEXT[lang];
+      if (activePayKey === "baridimob") {
+        paymentDetailsText.textContent = t.payInfoBaridi;
+        copyPayInfoBtn.style.display = "inline-block";
+      } else if (activePayKey === "binance") {
+        paymentDetailsText.textContent = t.payInfoBinance;
+        copyPayInfoBtn.style.display = "inline-block";
+      } else {
+        paymentDetailsText.textContent = t.payInfoBank;
+        copyPayInfoBtn.style.display = "none";
+      }
+    }
+
+    function populateFormSelects() {
+      const prod = CATALOG[activeProdIdx] || CATALOG[0];
+      if (activePlanIdx >= prod.plans.length) activePlanIdx = 0;
+
+      formProductSelect.innerHTML = "";
+      CATALOG.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${item.icon} ${item.name}`;
+        if (idx === activeProdIdx) opt.selected = true;
+        formProductSelect.appendChild(opt);
+      });
+
+      formPlanSelect.innerHTML = "";
+      prod.plans.forEach((pl, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${getDurationLabel(pl.durKey)} — ${pl.dzd} / ${pl.usd}`;
+        if (idx === activePlanIdx) opt.selected = true;
+        formPlanSelect.appendChild(opt);
+      });
+    }
+
+    function buildOrderMessage(overrideProofUrl) {
+      const t = UI_TEXT[lang];
+      const prod = CATALOG[activeProdIdx] || CATALOG[0];
+      const plan = prod.plans[activePlanIdx] || prod.plans[0];
+      const durText = getDurationLabel(plan.durKey);
+      const priceLabel = `${plan.dzd} / ${plan.usd}`;
+      const customerName = customerFullNameEl.value.trim() || t.defaultCustomerName;
+      const proofLink = overrideProofUrl || uploadedProofUrl || t.pendingProofLink;
+
+      return t.message(customerName, prod.name, durText, priceLabel, getPaymentText(), proofLink);
     }
 
     function syncOrderBox() {
@@ -694,7 +942,7 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
       const priceLabel = `${plan.dzd} / ${plan.usd}`;
 
       selectedSummary.textContent = t.summary(prod.name, durText, priceLabel);
-      orderText.value = t.message(prod.name, durText, priceLabel, getPaymentText());
+      orderText.value = buildOrderMessage();
     }
 
     function renderCards() {
@@ -746,6 +994,7 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
           btn.addEventListener("click", () => {
             activeProdIdx = pIdx;
             activePlanIdx = dIdx;
+            populateFormSelects();
             renderCards();
             syncOrderBox();
           });
@@ -764,6 +1013,7 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
         selectBtn.addEventListener("click", () => {
           activeProdIdx = pIdx;
           if (activePlanIdx >= prod.plans.length) activePlanIdx = 0;
+          populateFormSelects();
           renderCards();
           syncOrderBox();
           document.getElementById("orderBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -789,16 +1039,76 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
       payBankBtn.textContent = t.payBankBtn;
       document.getElementById("showcaseCap").textContent = t.showcaseCap;
       document.getElementById("panelTitle").textContent = t.panelTitle;
+      document.getElementById("labelFullName").textContent = t.labelFullName;
+      customerFullNameEl.placeholder = t.placeholderFullName;
+      document.getElementById("labelProduct").textContent = t.labelProduct;
+      document.getElementById("labelDuration").textContent = t.labelDuration;
+      document.getElementById("labelProof").textContent = t.labelProof;
+      copyPayInfoBtn.textContent = t.copyPayInfoBtn;
       document.getElementById("dmReminder").textContent = t.dmReminder;
+      sendWaBtn.textContent = t.sendWaBtn;
       copyMsgBtn.textContent = t.copyBtn;
       document.getElementById("footReminder").textContent = t.footReminder;
 
+      renderPaymentDetailsBox();
+      populateFormSelects();
       renderCards();
       syncOrderBox();
     }
 
+    async function copyTextSafe(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        document.body.removeChild(helper);
+      }
+    }
+
+    async function uploadProofImage(file) {
+      const formData = new FormData();
+      formData.append("image", file);
+      const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+      if (!result.success || !result.data || !result.data.url) {
+        throw new Error("ImgBB upload failed");
+      }
+      return result.data.url;
+    }
+
     langSwitcher.addEventListener("change", (e) => {
       setLanguage(e.target.value);
+    });
+
+    formProductSelect.addEventListener("change", (e) => {
+      activeProdIdx = Number(e.target.value) || 0;
+      activePlanIdx = 0;
+      populateFormSelects();
+      renderCards();
+      syncOrderBox();
+    });
+
+    formPlanSelect.addEventListener("change", (e) => {
+      activePlanIdx = Number(e.target.value) || 0;
+      renderCards();
+      syncOrderBox();
+    });
+
+    customerFullNameEl.addEventListener("input", () => {
+      syncOrderBox();
+    });
+
+    paymentProofInput.addEventListener("change", () => {
+      uploadedProofUrl = "";
+      checkoutStatusEl.textContent = "";
+      checkoutStatusEl.classList.remove("error");
     });
 
     document.querySelectorAll(".pay-btn").forEach((btn) => {
@@ -806,23 +1116,62 @@ Fast activation & full warranty — waiting for your reply to confirm ✅`
         document.querySelectorAll(".pay-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activePayKey = btn.dataset.method;
+        renderPaymentDetailsBox();
         syncOrderBox();
       });
     });
 
+    copyPayInfoBtn.addEventListener("click", async () => {
+      const valueToCopy = PAYMENT_VALUES[activePayKey] || "";
+      if (!valueToCopy) return;
+      await copyTextSafe(valueToCopy);
+      const t = UI_TEXT[lang];
+      copyPayInfoBtn.textContent = t.copiedPayInfoBtn;
+      setTimeout(() => {
+        copyPayInfoBtn.textContent = UI_TEXT[lang].copyPayInfoBtn;
+      }, 2200);
+    });
+
+    checkoutFormEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = UI_TEXT[lang];
+      const customerName = customerFullNameEl.value.trim();
+      const file = paymentProofInput.files && paymentProofInput.files[0];
+
+      if (!customerName || !file) {
+        checkoutStatusEl.textContent = t.missingFields;
+        checkoutStatusEl.classList.add("error");
+        return;
+      }
+
+      sendWaBtn.disabled = true;
+      checkoutStatusEl.classList.remove("error");
+      checkoutStatusEl.textContent = t.uploadingProof;
+
+      try {
+        const imageUrl = await uploadProofImage(file);
+        uploadedProofUrl = imageUrl;
+        const finalMessage = buildOrderMessage(imageUrl);
+        orderText.value = finalMessage;
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalMessage)}`;
+        checkoutStatusEl.textContent = t.uploadSuccess;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      } catch (_) {
+        checkoutStatusEl.textContent = t.uploadError;
+        checkoutStatusEl.classList.add("error");
+      } finally {
+        sendWaBtn.disabled = false;
+      }
+    });
+
     copyMsgBtn.addEventListener("click", async () => {
       const t = UI_TEXT[lang];
-      try {
-        await navigator.clipboard.writeText(orderText.value);
-      } catch (_) {
-        orderText.focus();
-        orderText.select();
-        document.execCommand("copy");
-      }
+      await copyTextSafe(orderText.value);
       copyMsgBtn.textContent = t.copiedBtn;
       setTimeout(() => {
         copyMsgBtn.textContent = UI_TEXT[lang].copyBtn;
-      }, 2600);
+      }, 2400);
     });
 
     const canvas = document.getElementById("bgCanvas");
