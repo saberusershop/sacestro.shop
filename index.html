@@ -41,10 +41,6 @@
       background: conic-gradient(from 190deg at 35% 25%, rgba(78,226,255,0.14), rgba(124,247,212,0.04), rgba(56,139,255,0.16), rgba(78,226,255,0.14));
       filter: blur(28px); opacity: 0.55;
     }
-    @keyframes auroraShift {
-      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
-      100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
-    }
 
     a { color: inherit; text-decoration: none; }
     .wrap { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 20px; }
@@ -569,7 +565,7 @@
       border: 1px dashed rgba(145, 214, 255, 0.25);
     }
 
-    /* Cart v11: Clear Flow (Pick Service -> Duration -> Items -> Total + Payment -> Send) */
+    /* Cart v11: Clear Flow */
     .cart-add-box {
       background: rgba(16, 35, 58, 0.72);
       border: 1px solid rgba(78, 226, 255, 0.35);
@@ -859,7 +855,7 @@
             <label for="revMsg" data-i18n="revMsgLbl">رسالتك / رأيك</label>
             <textarea id="revMsg" rows="3" required placeholder="شاركنا تجربتك مع Sacestro Shop..."></textarea>
           </div>
-          <button type="submit" class="btn-primary" data-i18n="revSubmit">نشر التقييم</button>
+          <button type="submit" class="btn-primary" id="revSubmitBtn" data-i18n="revSubmit">نشر التقييم</button>
         </form>
       </div>
     </section>
@@ -1057,7 +1053,6 @@
 
   <script>
     const WHATSAPP_NUMBER = "213799513125";
-    const REVIEWS_STORAGE_KEY = "sacestro_shop_reviews_v1";
     const CART_STORAGE_KEY = "sacestro_shop_cart_v1";
 
     const i18n = {
@@ -1096,7 +1091,7 @@
         gBtn: "تواصل مع الدعم", faqTitle: "الأسئلة الشائعة",
         revTitle: "آراء وتقييمات الزبائن", revFormTitle: "أضف تقييمك",
         revNameLbl: "الاسم", revSvcLbl: "الخدمة (اختياري)", revRateLbl: "تقييمك بالنجوم",
-        revMsgLbl: "رسالتك / رأيك", revSubmit: "نشر التقييم", revAdded: "شكراً لك! تم إضافة تقييمك ✓",
+        revMsgLbl: "رسالتك / رأيك", revSubmit: "نشر التقييم", revAdded: "شكراً لك! تم إضافة تقييمك وحفظه ✓",
         fAbout: "متجر رقمي مستقل للاشتراكات والتطبيقات والبطاقات الرقمية بأسعار واضحة، ضمان كامل وتفعيل سريع.",
         fCats: "الأقسام", fLinks: "روابط سريعة", fPay: "طرق الدفع والعملات",
         fPayDesc: "ندعم BaridiMob وUSDT وVersement Bancaire بأسعار واضحة بالدينار والدولار.", fRights: "جميع الحقوق محفوظة",
@@ -1149,7 +1144,7 @@
         gBtn: "Contacter le support", faqTitle: "Questions fréquentes",
         revTitle: "Avis des clients", revFormTitle: "Laisser un avis",
         revNameLbl: "Nom", revSvcLbl: "Service (optionnel)", revRateLbl: "Votre note",
-        revMsgLbl: "Votre message", revSubmit: "Publier l'avis", revAdded: "Merci ! Avis ajouté ✓",
+        revMsgLbl: "Votre message", revSubmit: "Publier l'avis", revAdded: "Merci ! Avis publié ✓",
         fAbout: "Boutique numérique indépendante à prix clairs, garantie complète et activation rapide.",
         fCats: "Catégories", fLinks: "Liens rapides", fPay: "Paiement & devises",
         fPayDesc: "BaridiMob, USDT et Versement Bancaire acceptés.", fRights: "Tous droits réservés",
@@ -1202,7 +1197,7 @@
         gBtn: "Contact Support", faqTitle: "FAQ",
         revTitle: "Customer Reviews", revFormTitle: "Leave a Review",
         revNameLbl: "Name", revSvcLbl: "Service (optional)", revRateLbl: "Star Rating",
-        revMsgLbl: "Your message", revSubmit: "Post Review", revAdded: "Thank you! Review added ✓",
+        revMsgLbl: "Your message", revSubmit: "Post Review", revAdded: "Thank you! Review published ✓",
         fAbout: "Independent digital store with clear pricing, full warranty, and fast activation.",
         fCats: "Categories", fLinks: "Quick Links", fPay: "Payments & Currencies",
         fPayDesc: "BaridiMob, USDT, and Bank Transfer accepted.", fRights: "All rights reserved",
@@ -1228,6 +1223,7 @@
       { name: "مريم س.", service: "Canva Pro", stars: 5, text: "تعامل راقي ومتابعة سريعة، أنصح بهم لأي واحد حاب اشتراك رقمي مضمون." },
       { name: "Mehdi D.", service: "Gemini Pro", stars: 5, text: "Fast response on WhatsApp and everything works perfectly. Will order again!" }
     ];
+    let cloudReviews = [];
 
     const svgShapes = {
       ghost: '<circle cx="12" cy="10" r="6"/><path d="M6 10v10l3-2 3 2 3-2 3 2V10"/>',
@@ -1529,10 +1525,7 @@
     }
 
     function loadReviews() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
-        return Array.isArray(saved) ? [...saved, ...seedReviews] : seedReviews;
-      } catch (_) { return seedReviews; }
+      return [...cloudReviews, ...seedReviews];
     }
 
     function renderReviews() {
@@ -1544,7 +1537,7 @@
         <article class="review-card">
           <div class="review-top">
             <span class="review-author">${escapeHtml(r.name)}</span>
-            <span class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+            <span class="review-stars">${"★".repeat(Number(r.stars || 5))}${"☆".repeat(Math.max(0, 5 - Number(r.stars || 5)))}</span>
           </div>
           ${r.service ? `<div class="review-service">${escapeHtml(r.service)}</div>` : ""}
           <p class="review-text">${escapeHtml(r.text)}</p>
@@ -1561,21 +1554,36 @@
     document.querySelectorAll("#starPicker .star-btn").forEach(btn => {
       btn.addEventListener("click", () => updateStarPicker(Number(btn.dataset.star)));
     });
-    document.getElementById("reviewForm").addEventListener("submit", e => {
+
+    window.setCloudReviews = function(list) {
+      cloudReviews = Array.isArray(list) ? list : [];
+      renderReviews();
+    };
+
+    document.getElementById("reviewForm").addEventListener("submit", async e => {
       e.preventDefault();
       const name = document.getElementById("revName").value.trim();
       const service = document.getElementById("revService").value.trim();
       const text = document.getElementById("revMsg").value.trim();
       if (!name || !text) return;
+      const btn = document.getElementById("revSubmitBtn");
+      btn.disabled = true;
       try {
-        const saved = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
-        saved.unshift({ name, service, stars: selectedStars, text });
-        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(saved.slice(0, 30)));
-      } catch (_) {}
-      e.target.reset();
-      updateStarPicker(5);
-      renderReviews();
-      showToast(i18n[lang].revAdded);
+        if (window.addReviewToCloud) {
+          await window.addReviewToCloud({ name, service, stars: selectedStars, text });
+        } else {
+          cloudReviews.unshift({ name, service, stars: selectedStars, text });
+          renderReviews();
+        }
+        e.target.reset();
+        updateStarPicker(5);
+        showToast(i18n[lang].revAdded);
+      } catch (err) {
+        console.error(err);
+        showToast("خطأ في حفظ التقييم، تأكد من إعدادات Firestore Rules");
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     document.getElementById("surCommandeForm").addEventListener("submit", e => {
@@ -1779,6 +1787,45 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden && !rafId) tick(); });
     window.addEventListener("resize", resize);
     resize(); tick(); applyUi();
+  </script>
+
+  <!-- Firebase Firestore (Real-time shared reviews) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAI-HUGFn_1GXoEqNaMq4YX8NBf1XdbCII",
+      authDomain: "sacestro-shop.firebaseapp.com",
+      projectId: "sacestro-shop",
+      storageBucket: "sacestro-shop.firebasestorage.app",
+      messagingSenderId: "1008807948112",
+      appId: "1:1008807948112:web:dc5032857de936c9840655",
+      measurementId: "G-2VH9JGNND1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const reviewsRef = collection(db, "reviews");
+
+    const q = query(reviewsRef, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      const list = [];
+      snapshot.forEach((doc) => list.push(doc.data()));
+      if (window.setCloudReviews) window.setCloudReviews(list);
+    }, (err) => {
+      console.error("Firestore read error:", err);
+    });
+
+    window.addReviewToCloud = async (data) => {
+      await addDoc(reviewsRef, {
+        name: data.name,
+        service: data.service || "",
+        stars: Number(data.stars || 5),
+        text: data.text,
+        createdAt: serverTimestamp()
+      });
+    };
   </script>
 </body>
 </html>
