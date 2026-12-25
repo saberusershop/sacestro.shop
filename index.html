@@ -39,8 +39,7 @@
     .aurora-layer {
       position: fixed; inset: -20%; z-index: 0; pointer-events: none;
       background: conic-gradient(from 190deg at 35% 25%, rgba(78,226,255,0.14), rgba(124,247,212,0.04), rgba(56,139,255,0.16), rgba(78,226,255,0.14));
-      filter: blur(70px);
-      animation: auroraShift 18s ease-in-out infinite alternate;
+      filter: blur(28px); opacity: 0.55;
     }
     @keyframes auroraShift {
       0% { transform: translate3d(-2%, -2%, 0) scale(1); }
@@ -53,7 +52,7 @@
     /* Nav */
     .nav {
       position: sticky; top: 12px; z-index: 25;
-      backdrop-filter: blur(16px); background: rgba(7, 17, 30, 0.82);
+      backdrop-filter: blur(6px); background: rgba(7, 17, 30, 0.82);
       border: 1px solid var(--border); border-radius: 18px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 14px; padding: 12px 18px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
@@ -100,7 +99,7 @@
       border-radius: 16px;
       border: 1px solid rgba(78, 226, 255, 0.35);
       background: rgba(7, 17, 30, 0.82);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(4px);
       overflow: hidden;
       position: relative;
       padding: 10px 0;
@@ -125,8 +124,8 @@
       color: var(--text); font-size: 0.84rem; font-weight: 700; white-space: nowrap;
     }
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     /* Animated Banner Strip */
@@ -141,7 +140,12 @@
     }
     .banner-track {
       display: flex; width: max-content;
-      animation: bannerScroll 28s linear infinite;
+      will-change: transform;
+      animation: bannerScroll 34s linear infinite;
+    }
+    .banner-strip:hover .banner-track, .services-marquee:hover .marquee-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .banner-track, .marquee-track { animation: none; }
     }
     .banner-slide {
       flex: 0 0 auto; width: min(1120px, calc(100vw - 40px));
@@ -149,8 +153,8 @@
     }
     .banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     @keyframes bannerScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     /* Hero + Welcome */
@@ -169,7 +173,7 @@
     .hero p { color: var(--muted); max-width: 720px; margin: 0 auto 20px; font-size: 1.03rem; }
     .hero-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
     .stat {
-      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(4px);
       border-radius: 14px; padding: 10px 15px; font-size: 0.88rem;
     }
     .stat strong { color: var(--accent); }
@@ -192,7 +196,7 @@
     }
     @media (max-width: 860px) { .info-section { grid-template-columns: 1fr; } }
     .info-card {
-      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(4px);
       border-radius: 20px; padding: 24px;
     }
     .info-card h2 { font-size: 1.3rem; color: var(--accent); margin-bottom: 12px; }
@@ -246,7 +250,7 @@
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      backdrop-filter: blur(10px); border-radius: 999px; padding: 7px 14px;
+      backdrop-filter: blur(3px); border-radius: 999px; padding: 7px 14px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer;
     }
     .filter-btn.active, .filter-btn:hover {
@@ -254,7 +258,7 @@
     }
     .search-input {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
-      backdrop-filter: blur(10px); border-radius: 12px; padding: 9px 14px;
+      backdrop-filter: blur(3px); border-radius: 12px; padding: 9px 14px;
       min-width: 230px; font-size: 0.92rem;
     }
     .search-input:focus { outline: none; border-color: var(--accent); }
@@ -262,7 +266,7 @@
     /* Grid & Cards */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(4px);
       border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
@@ -335,7 +339,7 @@
     /* Guarantee */
     .guarantee {
       margin-top: 30px; background: var(--card); border: 1px solid rgba(78, 226, 255, 0.42);
-      backdrop-filter: blur(14px); border-radius: 18px; padding: 22px;
+      backdrop-filter: blur(4px); border-radius: 18px; padding: 22px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
     }
     .guarantee-title { font-size: 1.12rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
@@ -358,7 +362,7 @@
     @media (max-width: 860px) { .reviews-layout { grid-template-columns: 1fr; } }
     .review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
     .review-card {
-      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(4px);
       border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
     }
     .review-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -367,7 +371,7 @@
     .review-service { font-size: 0.78rem; color: var(--accent-2); font-weight: 700; }
     .review-text { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
     .review-form {
-      background: var(--card); border: 1px solid rgba(78, 226, 255, 0.35); backdrop-filter: blur(14px);
+      background: var(--card); border: 1px solid rgba(78, 226, 255, 0.35); backdrop-filter: blur(4px);
       border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
     }
     .star-picker { display: inline-flex; gap: 6px; direction: ltr; width: fit-content; }
@@ -382,7 +386,7 @@
     .faq h2 { font-size: 1.45rem; margin-bottom: 14px; }
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
     details.faq-item {
-      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(4px);
       border-radius: 15px; padding: 14px 18px;
     }
     details.faq-item[open] { border-color: var(--accent); }
@@ -398,7 +402,7 @@
     /* Footer */
     footer {
       margin-top: 52px; border-top: 1px solid var(--border); padding: 36px 0 24px;
-      background: rgba(5, 13, 23, 0.65); backdrop-filter: blur(12px); border-radius: 24px 24px 0 0;
+      background: rgba(5, 13, 23, 0.65); backdrop-filter: blur(4px); border-radius: 24px 24px 0 0;
     }
     .footer-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -421,7 +425,7 @@
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 18px;
-      background: rgba(2, 8, 15, 0.8); backdrop-filter: blur(10px);
+      background: rgba(2, 8, 15, 0.8); backdrop-filter: blur(3px);
     }
     .modal-backdrop.open { display: grid; }
     .modal {
@@ -488,7 +492,6 @@
       border-radius: 9px; padding: 6px 10px; font-size: 0.85rem;
     }
     .cart-empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 0.92rem; }
-
 
     /* Enhanced Cart Clarity */
     .cart-summary-header {
@@ -565,7 +568,6 @@
       padding: 7px 10px;
       border: 1px dashed rgba(145, 214, 255, 0.25);
     }
-
 
     /* Cart v11: Clear Flow (Pick Service -> Duration -> Items -> Total + Payment -> Send) */
     .cart-add-box {
@@ -680,12 +682,10 @@
       </div>
     </header>
 
-    <!-- Non-stop marquee with ALL 25 services -->
     <div class="services-marquee" aria-label="All available services">
       <div class="marquee-track" id="marqueeTrack"></div>
     </div>
 
-    <!-- Non-stop wide banner strip -->
     <section class="banner-strip" aria-label="Sacestro Shop showcase strip">
       <div class="banner-track">
         <div class="banner-slide">
@@ -714,7 +714,6 @@
       </div>
     </section>
 
-    <!-- About Store & Why Choose Us (Rich, persuasive copy) -->
     <section class="info-section" aria-label="About Sacestro Shop">
       <div class="info-card">
         <h2 data-i18n="aboutTitle">من نحن؟ علاش Sacestro Shop هو خيارك الأول؟</h2>
@@ -748,7 +747,6 @@
       </div>
     </section>
 
-    <!-- Payment Methods Section -->
     <section class="pay-section" id="payments" aria-label="Payment Methods">
       <h2 data-i18n="payTitle">طرق الدفع المتوفرة</h2>
       <p data-i18n="paySubtitle">اختر طريقة الدفع اللي تريحك، وبعد إرسال طلبك عبر WhatsApp نبعثولك تفاصيل الدفع المباشرة ونفعّلولك اشتراكك بعد التأكيد مباشرة.</p>
@@ -782,7 +780,6 @@
       <div class="grid" id="plansGrid"></div>
     </section>
 
-    <!-- Sur Commande Section -->
     <section class="sur-commande" id="sur-commande">
       <h2 data-i18n="scTitle">طلب خاص — Sur Commande</h2>
       <p data-i18n="scDesc">ما لقيتش الخدمة أو الاشتراك اللي تحوس عليه في القائمة؟ اكتب كل ما تحتاجه هنا (اسم الخدمة، المدة، نوع الحساب، أو أي تفاصيل أخرى) وحنا نوفرهالك ونردّو عليك بعد قليل.</p>
@@ -826,7 +823,6 @@
       <button class="order-btn" id="openSupportModal" data-i18n="gBtn">تواصل مع الدعم</button>
     </section>
 
-    <!-- Reviews Section -->
     <section class="reviews" id="reviews">
       <div class="reviews-head">
         <h2 data-i18n="revTitle">آراء وتقييمات الزبائن</h2>
@@ -989,7 +985,7 @@
     </div>
   </div>
 
-  <!-- Shopping Cart Modal (Clear Step-by-Step Flow) -->
+  <!-- Shopping Cart Modal -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="modal">
       <div class="modal-head">
@@ -997,7 +993,6 @@
         <button class="modal-close" id="closeCartModal" aria-label="Close">✕</button>
       </div>
 
-      <!-- 1. Quick Add: Pick Service & Duration directly inside Cart -->
       <div class="cart-add-box">
         <div class="cart-add-box-title">1. اختر الخدمة ومدتها وأضفها للسلة</div>
         <div class="cart-add-grid">
@@ -1007,7 +1002,6 @@
         </div>
       </div>
 
-      <!-- 2. Selected Items List -->
       <div class="cart-summary-header" id="cartSummaryHeader">
         <span id="cartItemsSummaryText">0 خدمات مختارة</span>
         <span id="cartPaySelectedBadge">الدفع: BaridiMob</span>
@@ -1015,13 +1009,11 @@
 
       <div class="cart-items-list" id="cartItemsList"></div>
 
-      <!-- 3. Name -->
       <div class="field">
         <label for="cartName" data-i18n="mFirst">الاسم واللقب</label>
         <input id="cartName" type="text" placeholder="مثال: أمين بن علي" />
       </div>
 
-      <!-- 4. Total Price + Payment Methods directly visible together -->
       <div class="cart-checkout-box">
         <div class="cart-total-row">
           <span class="lbl" data-i18n="cartTotalLbl">الإجمالي النهائي</span>
@@ -1053,7 +1045,6 @@
         </div>
       </div>
 
-      <!-- 5. Send Order -->
       <div class="modal-actions">
         <button type="button" class="btn-whatsapp" id="cartSendWa">إرسال طلب (WhatsApp)</button>
         <button type="button" class="btn-secondary" id="cartClearBtn" data-i18n="cartClear">تفريغ السلة</button>
@@ -1453,8 +1444,6 @@
       });
     }
 
-
-    /* Quick Add Service + Duration inside Cart */
     function initCartQuickPicker() {
       const svcSel = document.getElementById("cartQuickService");
       const durSel = document.getElementById("cartQuickDuration");
@@ -1510,22 +1499,14 @@
         totalStr = `${totalDa.toLocaleString("en-US")} DA / $${totalUsd}`;
       }
       const msg =
-        `Sacestro Shop (@sacestro.shop) — طلب سلة (${cart.length} باقات)
-` +
-        (name ? `الاسم: ${name}
-` : "") +
-        `طريقة الدفع: ${pay}
-` +
-        `------------------
-` +
+        `Sacestro Shop (@sacestro.shop) — طلب سلة (${cart.length} باقات)\n` +
+        (name ? `الاسم: ${name}\n` : "") +
+        `طريقة الدفع: ${pay}\n` +
+        `------------------\n` +
         lines.join("\n") +
-        `
-------------------
-` +
-        `الإجمالي التقريبي: ${totalStr}
-` +
-        `الضمان: ضمان كامل طوال مدة الاشتراك ✓
-` +
+        `\n------------------\n` +
+        `الإجمالي التقريبي: ${totalStr}\n` +
+        `الضمان: ضمان كامل طوال مدة الاشتراك ✓\n` +
         `(بانتظار ردّكم بعد قليل لتأكيد الدفع والتفعيل)`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       showToast("تم إرسال السلة إلى المتجر — سيتم الرد عليك بعد قليل ✓");
@@ -1597,7 +1578,6 @@
       showToast(i18n[lang].revAdded);
     });
 
-    /* Sur Commande submission */
     document.getElementById("surCommandeForm").addEventListener("submit", e => {
       e.preventDefault();
       const name = document.getElementById("scName").value.trim();
@@ -1607,18 +1587,12 @@
       const details = document.getElementById("scDetails").value.trim();
 
       const msg =
-        `Sacestro Shop — طلب خاص (Sur Commande)
-` +
-        `الاسم: ${name}
-` +
-        `الخدمة المطلوبة: ${svc}
-` +
-        (dur ? `المدة/القيمة: ${dur}
-` : "") +
-        `طريقة الدفع المفضلة: ${pay}
-` +
-        `التفاصيل: ${details}
-` +
+        `Sacestro Shop — طلب خاص (Sur Commande)\n` +
+        `الاسم: ${name}\n` +
+        `الخدمة المطلوبة: ${svc}\n` +
+        (dur ? `المدة/القيمة: ${dur}\n` : "") +
+        `طريقة الدفع المفضلة: ${pay}\n` +
+        `التفاصيل: ${details}\n` +
         `ملاحظة: أرغب في توفير هذه الخدمة مع ضمان التفعيل (بانتظار ردكم بعد قليل).`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -1685,7 +1659,6 @@
       });
     }
 
-    /* Single Order Modal logic */
     const orderModal = document.getElementById("orderModal");
     const clientFirst = document.getElementById("clientFirst");
     const clientLast = document.getElementById("clientLast");
@@ -1708,20 +1681,13 @@
       const pay = modalPayment.value;
 
       const msg =
-        `Sacestro Shop (@sacestro.shop) — إرسال طلب إلى المتجر
-` +
-        (fullName ? `الاسم واللقب: ${fullName}
-` : "") +
-        `الخدمة: ${activeProduct.name}
-` +
-        `المدة: ${dur} | السعر: ${priceText}
-` +
-        `طريقة الدفع: ${pay}
-` +
-        `الضمان: ضمان كامل طوال مدة الاشتراك ✓
-` +
-        (note ? `ملاحظة: ${note}
-` : "") +
+        `Sacestro Shop (@sacestro.shop) — إرسال طلب إلى المتجر\n` +
+        (fullName ? `الاسم واللقب: ${fullName}\n` : "") +
+        `الخدمة: ${activeProduct.name}\n` +
+        `المدة: ${dur} | السعر: ${priceText}\n` +
+        `طريقة الدفع: ${pay}\n` +
+        `الضمان: ضمان كامل طوال مدة الاشتراك ✓\n` +
+        (note ? `ملاحظة: ${note}\n` : "") +
         `(بانتظار ردّكم بعد قليل لتأكيد التفعيل)`;
 
       modalMessage.value = msg;
@@ -1783,19 +1749,22 @@
     document.getElementById("searchInput").addEventListener("input", e => { query = e.target.value; renderProducts(); });
     document.querySelectorAll("[data-cat-jump]").forEach(a => a.addEventListener("click", () => { cat = a.dataset.catJump; renderFilters(); renderProducts(); }));
 
-    /* Iceland snow particles */
     const canvas = document.getElementById("icelandCanvas");
     const ctx = canvas.getContext("2d");
     let flakes = [];
     function resize() {
       canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-      flakes = Array.from({ length: Math.min(85, Math.floor(canvas.width / 18)) }, () => ({
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const count = reduced ? 0 : Math.min(32, Math.floor(canvas.width / 45));
+      flakes = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        r: 1 + Math.random() * 2.6, vy: 0.35 + Math.random() * 0.9,
-        vx: -0.25 + Math.random() * 0.5, a: 0.25 + Math.random() * 0.65
+        r: 1 + Math.random() * 2.2, vy: 0.35 + Math.random() * 0.75,
+        vx: -0.2 + Math.random() * 0.4, a: 0.22 + Math.random() * 0.5
       }));
     }
+    let rafId = null;
     function tick() {
+      if (document.hidden) { rafId = null; return; }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const f of flakes) {
         f.y += f.vy; f.x += f.vx;
@@ -1805,8 +1774,9 @@
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(210, 246, 255, ${f.a})`; ctx.fill();
       }
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !rafId) tick(); });
     window.addEventListener("resize", resize);
     resize(); tick(); applyUi();
   </script>
